@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Trenchies | Fuel For The Trenches</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet"/>
 <style>
 :root {
   --blue: #054fb8;
@@ -25,7 +25,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body{background:var(--white);color:var(--ink);font-family:'Poppins',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 
 /* ANNOUNCEMENT */
 .ann{background:var(--black);text-align:center;padding:10px 20px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;}
@@ -33,7 +33,7 @@ body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;f
 /* NAV */
 nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
 .nav-in{max-width:1400px;margin:0 auto;padding:0 56px;height:68px;display:flex;align-items:center;justify-content:space-between;}
-.nav-logo{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.05em;color:var(--blue);text-decoration:none;text-transform:uppercase;}
+.nav-logo{display:flex;align-items:center;text-decoration:none;}.nav-logo img{height:36px;width:auto;display:block;}
 .nav-links{display:flex;gap:40px;list-style:none;}
 .nav-links a{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);text-decoration:none;transition:color .2s;}
 .nav-links a:hover{color:var(--blue);}
@@ -44,19 +44,40 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-
 .nav-shop{background:var(--blue);color:#fff;padding:10px 22px;border-radius:var(--radius-pill);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s;}
 .nav-shop:hover{background:var(--blue-dark);}
 
+/* HAMBURGER */
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:4px;flex-direction:column;gap:5px;align-items:center;justify-content:center;width:32px;height:32px;}
+.nav-hamburger span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* MOBILE NAV DRAWER */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:99;pointer-events:none;}
+.mobile-nav.open{pointer-events:all;}
+.mobile-nav-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s;}
+.mobile-nav.open .mobile-nav-overlay{opacity:1;}
+.mobile-nav-panel{position:absolute;top:0;right:0;width:min(320px,85vw);height:100%;background:#fff;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);padding:80px 32px 40px;display:flex;flex-direction:column;gap:32px;overflow-y:auto;}
+.mobile-nav.open .mobile-nav-panel{transform:translateX(0);}
+.mobile-nav-links{list-style:none;display:flex;flex-direction:column;gap:0;}
+.mobile-nav-links li a{display:block;padding:16px 0;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-nav-links li:first-child a{border-top:1px solid var(--border);}
+.mobile-nav-links li a:hover{color:var(--blue);}
+.mobile-shop-btn{background:var(--blue);color:#fff;padding:14px 24px;border-radius:var(--radius-pill);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none;display:block;transition:background .2s;}
+.mobile-shop-btn:hover{background:var(--blue-dark);}
+
 /* HERO */
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--blue);}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--blue);}
 .hero-bg{position:absolute;inset:0;z-index:0;}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:luminosity;opacity:.3;}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(165deg,rgba(5,79,184,.55) 0%,rgba(5,79,184,.15) 35%,rgba(5,79,184,.88) 75%,rgba(5,79,184,1) 100%);}
-.hero-ct{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:0 56px 104px;}
-.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 18px;border-radius:var(--radius-pill);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:32px;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%;mix-blend-mode:luminosity;opacity:.25;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,79,184,.6) 0%,rgba(5,79,184,.2) 40%,rgba(5,79,184,.85) 80%,rgba(5,79,184,1) 100%);}
+.hero-ct{position:relative;z-index:2;width:100%;max-width:900px;margin:0 auto;padding:120px 56px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 18px;border-radius:var(--radius-pill);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:36px;}
 .hero-badge .stars{color:#fbbf24;letter-spacing:-2px;font-size:14px;}
-.hero-h1{font-family:'Anton',sans-serif;font-size:clamp(80px,13vw,168px);line-height:.87;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin-bottom:32px;}
-.hero-h1 .ol{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.38);}
-.hero-sub{font-size:18px;font-weight:300;color:rgba(255,255,255,.72);max-width:500px;margin-bottom:14px;line-height:1.7;}
-.hero-price{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:44px;}
-.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-h1{font-family:'Archivo Black',sans-serif;font-size:clamp(64px,11vw,148px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin-bottom:28px;}
+.hero-h1 .ol{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35);}
+.hero-sub{font-size:18px;font-weight:300;color:rgba(255,255,255,.7);max-width:520px;margin-bottom:12px;line-height:1.75;}
+.hero-price{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:40px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
 .btn-wh{background:#fff;color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:18px 44px;border-radius:var(--radius-pill);text-decoration:none;transition:background .2s,transform .15s;display:inline-block;}
 .btn-wh:hover{background:var(--off-white);transform:translateY(-1px);}
 .btn-gh{border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:18px 44px;border-radius:var(--radius-pill);text-decoration:none;transition:background .2s,transform .15s;display:inline-block;}
@@ -66,9 +87,9 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-
 .btn-ob{border:1.5px solid var(--border-mid);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:18px 44px;border-radius:var(--radius-pill);text-decoration:none;transition:background .2s,transform .15s;display:inline-block;}
 .btn-ob:hover{background:var(--blue-pale);transform:translateY(-1px);}
 
-.hero-metrics{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap;}
+.hero-metrics{display:flex;gap:48px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap;justify-content:center;}
 .m-item{display:flex;flex-direction:column;gap:5px;}
-.m-num{font-family:'Anton',sans-serif;font-size:36px;letter-spacing:-.01em;color:#fff;line-height:1;}
+.m-num{font-family:'Archivo Black',sans-serif;font-size:36px;letter-spacing:-.01em;color:#fff;line-height:1;}
 .m-num sup{font-size:18px;color:rgba(255,255,255,.5);}
 .m-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);}
 
@@ -77,49 +98,53 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-
 .ticker-tr{display:flex;animation:tick 20s linear infinite;width:max-content;}
 .tick-item{display:flex;align-items:center;gap:10px;padding:0 36px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;}
 .tick-dot{width:3px;height:3px;background:rgba(255,255,255,.2);border-radius:50%;}
-@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-33.333%);}}
 
 /* SECTION UTILS */
 .sec{padding:120px 56px;max-width:1400px;margin:0 auto;}
 .sec-lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:18px;display:block;}
-.sec-h2{font-family:'Anton',sans-serif;font-size:clamp(48px,6.5vw,88px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);}
+.sec-h2{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,6.5vw,88px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);}
 .sec-h2 em{font-style:normal;color:var(--blue);}
 
 /* PRODUCT SPLIT */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;}
-.simg{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--blue-pale);}
+.simg{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--blue-pale);transform:perspective(1100px) rotateY(-8deg) rotateX(3deg);box-shadow:24px 24px 72px rgba(5,79,184,.18),-2px -2px 0 rgba(255,255,255,.6);transition:transform .5s ease,box-shadow .5s ease;}
+.simg:hover{transform:perspective(1100px) rotateY(-3deg) rotateX(1deg);box-shadow:14px 14px 48px rgba(5,79,184,.12),-2px -2px 0 rgba(255,255,255,.6);}
 .simg img{width:100%;height:100%;object-fit:cover;}
 .simg-badge{position:absolute;bottom:24px;left:24px;background:var(--black);color:#fff;padding:10px 18px;border-radius:var(--radius-pill);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
 .sbody{display:flex;flex-direction:column;gap:40px;}
+.sbody .sec-h2{font-family:'Oswald',sans-serif;font-size:clamp(40px,5.5vw,72px);font-weight:700;letter-spacing:.02em;}
 .bullets{display:flex;flex-direction:column;gap:28px;}
 .bullet{display:flex;gap:20px;align-items:flex-start;}
 .b-ico{width:48px;height:48px;background:var(--blue-pale);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;}
-.b-lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;}
+.b-lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.1em;}
 .b-txt{font-size:14px;color:var(--ink-muted);line-height:1.7;}
 
-/* INGREDIENTS — BLUE BG */
+/* INGREDIENTS BLUE BG */
 .ing-sec{background:var(--blue);}
 .ing-in{max-width:1400px;margin:0 auto;padding:120px 56px;}
 .ing-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;}
 .ing-lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:18px;display:block;}
-.ing-h2{font-family:'Anton',sans-serif;font-size:clamp(48px,6vw,80px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#fff;}
+.ing-h2{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,6vw,80px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#fff;}
 .ing-h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);}
 .ing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);}
 .ing-card{background:rgba(255,255,255,.05);padding:36px 28px;transition:background .25s;}
 .ing-card:hover{background:rgba(255,255,255,.1);}
 .ing-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);margin-bottom:24px;filter:grayscale(.2) brightness(.9);}
-.ing-name{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin-bottom:6px;line-height:1.1;}
+.ing-name{font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin-bottom:6px;line-height:1.1;}
 .ing-dose{display:inline-block;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius-pill);margin-bottom:14px;}
 .ing-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;}
+.ing-disclaimer{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);line-height:1.7;max-width:680px;}
+.ing-disclaimer strong{color:rgba(255,255,255,.45);}
 
-/* BENEFITS TICKER — WHITE */
+/* BENEFITS TICKER WHITE */
 .ben-ticker{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:18px 0;}
 .ben-tr{display:flex;animation:tick 28s linear infinite;width:max-content;}
 .ben-pill{display:flex;align-items:center;gap:14px;padding:0 32px;font-size:13px;font-weight:500;color:var(--ink-muted);white-space:nowrap;}
 .ben-sep{width:1px;height:20px;background:var(--border-mid);}
 .ben-ico{color:var(--blue);font-size:15px;}
 
-/* COMPARISON — OFF WHITE */
+/* COMPARISON OFF WHITE */
 .cmp-sec{background:var(--off-white);border-top:1px solid var(--border);}
 .cmp-in{max-width:1400px;margin:0 auto;padding:120px 56px;}
 .cmp-tbl{width:100%;border-collapse:separate;border-spacing:0;margin-top:64px;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
@@ -131,7 +156,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-
 .ck{color:var(--blue);font-size:17px;font-weight:700;}
 .cx{color:var(--ink-dim);font-size:14px;}
 
-/* STORY — WHITE */
+/* STORY WHITE */
 .story-in{max-width:1400px;margin:0 auto;padding:120px 56px;}
 .story-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden;min-height:580px;}
 .story-txt{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;background:var(--blue-pale);}
@@ -141,36 +166,36 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-
 .story-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease;}
 .story-img:hover img{transform:scale(1.04);}
 
-/* PROOF — WHITE */
+/* PROOF WHITE */
 .proof-sec{background:var(--white);border-top:1px solid var(--border);}
 .proof-in{max-width:1400px;margin:0 auto;padding:100px 56px;}
 .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
 .proof-card{background:var(--white);padding:44px 36px;display:flex;flex-direction:column;gap:10px;transition:background .2s;}
 .proof-card:hover{background:var(--blue-pale);}
-.proof-num{font-family:'Anton',sans-serif;font-size:56px;line-height:1;color:var(--blue);letter-spacing:-.02em;}
+.proof-num{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:1;color:var(--blue);letter-spacing:-.02em;}
 .proof-num span{color:var(--ink-dim);font-size:36px;}
 .proof-lbl{font-size:13px;font-weight:500;color:var(--ink-muted);line-height:1.5;max-width:200px;}
 
-/* FAQ — BLUE */
+/* FAQ BLUE */
 .faq-sec{background:var(--blue);}
 .faq-in{max-width:1400px;margin:0 auto;padding:120px 56px;}
 .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-.faq-h2{font-family:'Anton',sans-serif;font-size:clamp(48px,6vw,80px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin-bottom:20px;}
+.faq-h2{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,6vw,80px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin-bottom:20px;}
 .faq-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,.5);max-width:300px;line-height:1.7;}
 .faq-list{display:flex;flex-direction:column;}
-.faq-item{border-top:1px solid rgba(255,255,255,.14);cursor:pointer;}
+.faq-item{border-top:1px solid rgba(255,255,255,.14);}
 .faq-item:last-child{border-bottom:1px solid rgba(255,255,255,.14);}
-.faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px;font-weight:500;color:#fff;gap:20px;user-select:none;}
-.faq-tog{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:300;color:#fff;flex-shrink:0;transition:background .2s,transform .3s;}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px;font-weight:500;color:#fff;gap:20px;text-align:left;font-family:inherit;}
+.faq-tog{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:300;color:#fff;flex-shrink:0;transition:background .2s,transform .3s;pointer-events:none;}
 .faq-item.open .faq-tog{background:rgba(255,255,255,.14);transform:rotate(45deg);}
 .faq-a{font-size:14px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;}
 .faq-item.open .faq-a{max-height:200px;padding-bottom:22px;}
 
-/* FOOTER — BLACK */
+/* FOOTER BLACK */
 footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
 .foot-in{max-width:1400px;margin:0 auto;padding:80px 56px 40px;}
 .foot-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:64px;}
-.foot-brand{font-family:'Anton',sans-serif;font-size:44px;text-transform:uppercase;color:#fff;letter-spacing:.03em;margin-bottom:12px;display:block;}
+.foot-brand{display:block;height:44px;width:auto;margin-bottom:16px;filter:brightness(0) invert(1);}
 .foot-tag{font-size:14px;font-weight:300;color:rgba(255,255,255,.35);max-width:260px;line-height:1.7;}
 .foot-links{display:flex;flex-direction:column;align-items:flex-end;gap:14px;}
 .foot-links a{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
@@ -181,6 +206,74 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
 .foot-pol a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.18);text-decoration:none;transition:color .2s;}
 .foot-pol a:hover{color:rgba(255,255,255,.5);}
 
+/* HERO GRID */
+.hero-grid-wrap{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.hero-grid-base{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;animation:heroGridScroll 4s linear infinite;}
+.hero-grid-reveal{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.42) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.42) 1px,transparent 1px);background-size:40px 40px;animation:heroGridScroll 4s linear infinite;-webkit-mask-image:radial-gradient(300px circle at var(--gmx,-999px) var(--gmy,-999px),black,transparent);mask-image:radial-gradient(300px circle at var(--gmx,-999px) var(--gmy,-999px),black,transparent);}
+.hero-blob-o{position:absolute;width:50%;height:55%;top:-15%;right:-15%;background:radial-gradient(circle,rgba(251,191,36,.16) 0%,transparent 65%);filter:blur(30px);}
+.hero-blob-p{position:absolute;width:45%;height:50%;bottom:-20%;left:-10%;background:radial-gradient(circle,rgba(192,132,252,.13) 0%,transparent 65%);filter:blur(30px);}
+@keyframes heroGridScroll{0%{background-position:0 0;}100%{background-position:40px 40px;}}
+
+/* HOLOGRAPHIC BUTTON */
+.btn-holo{position:relative;overflow:hidden;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:18px 44px;border-radius:var(--radius-pill);text-decoration:none;display:inline-block;transition:transform .2s ease-out,background .2s;}
+.btn-holo::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,hsla(358,100%,70%,.42),hsla(30,100%,65%,.42),hsla(60,100%,65%,.42),hsla(120,100%,60%,.42),hsla(200,100%,65%,.42),hsla(260,100%,65%,.42),hsla(300,80%,60%,.42),hsla(358,100%,70%,.42));mix-blend-mode:overlay;opacity:0;transition:opacity .3s;animation:holoRotate 4s linear infinite;}
+.btn-holo:hover::before{opacity:1;}
+.btn-holo::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2) 0%,transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;}
+.btn-holo:hover::after{opacity:1;}
+.btn-holo:hover{background:var(--blue-dark);}
+@keyframes holoRotate{to{transform:rotate(360deg);}}
+
+/* FORMULA VIZ */
+.fmla-sec{background:var(--off-white);border-top:1px solid var(--border);}
+.fmla-in{max-width:1400px;margin:0 auto;padding:120px 56px;}
+.fmla-hdr{text-align:center;margin-bottom:64px;}
+.fmla-svg-wrap{max-width:700px;margin:0 auto;display:block;}
+
+/* TRENCHIE MODAL */
+.trenchie-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;opacity:0;transition:opacity .35s ease;}
+.trenchie-modal.open{pointer-events:all;opacity:1;}
+.tm-bd{position:absolute;inset:0;background:rgba(4,8,24,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+.tm-panel{position:relative;width:100%;max-width:860px;max-height:92vh;overflow-y:auto;border-radius:22px;background:#0c0c0c;border:1px solid rgba(5,79,184,.2);display:grid;grid-template-columns:1fr 1.1fr;transform:translateY(52px) scale(.94);transition:transform .5s cubic-bezier(.34,1.36,.64,1);overflow:hidden;}
+.trenchie-modal.open .tm-panel{transform:translateY(0) scale(1);}
+.tm-close{position:absolute;top:16px;right:16px;z-index:10;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;}
+.tm-close:hover{background:rgba(255,255,255,.16);color:#fff;}
+.tm-img-side{position:relative;display:flex;align-items:center;justify-content:center;padding:52px 32px;min-height:480px;background:linear-gradient(145deg,#021038,#032570);}
+.tm-img-side::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(5,79,184,.5) 0%,transparent 72%);}
+.tm-img-ring{position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid rgba(99,149,255,.15);animation:tmRingPulse 3s ease-in-out infinite;}
+.tm-img-ring2{position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(99,149,255,.1);animation:tmRingPulse 3s ease-in-out infinite .6s;}
+@keyframes tmRingPulse{0%,100%{transform:scale(1);opacity:.6;}50%{transform:scale(1.08);opacity:1;}}
+.tm-img-glow{position:absolute;width:220px;height:220px;background:radial-gradient(circle,rgba(5,79,184,.4) 0%,transparent 70%);border-radius:50%;animation:tmGlow 2.5s ease-in-out infinite;}
+@keyframes tmGlow{0%,100%{opacity:.6;}50%{opacity:1;}}
+.tm-img-side img{position:relative;z-index:1;width:200px;height:200px;object-fit:contain;filter:drop-shadow(0 0 32px rgba(99,149,255,.5));}
+.tm-body{padding:52px 44px;display:flex;flex-direction:column;gap:20px;}
+.tm-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.tm-heading{font-family:'Archivo Black',sans-serif;font-size:clamp(30px,3.5vw,46px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;color:#fff;margin-top:4px;}
+.tm-heading em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);}
+.tm-divider{width:32px;height:2px;background:var(--blue);border-radius:2px;margin:4px 0;}
+.tm-ings{display:flex;flex-direction:column;gap:10px;}
+.tm-ing{display:flex;align-items:center;gap:14px;padding:13px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;opacity:0;transform:translateX(-16px);transition:opacity .45s,transform .45s;}
+.trenchie-modal.open .tm-ing:nth-child(1){opacity:1;transform:none;transition-delay:.18s;}
+.trenchie-modal.open .tm-ing:nth-child(2){opacity:1;transform:none;transition-delay:.28s;}
+.trenchie-modal.open .tm-ing:nth-child(3){opacity:1;transform:none;transition-delay:.38s;}
+.trenchie-modal.open .tm-ing:nth-child(4){opacity:1;transform:none;transition-delay:.48s;}
+.tm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.tm-ing-name{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;flex:1;}
+.tm-ing-dose{font-size:11px;font-weight:500;color:rgba(255,255,255,.3);letter-spacing:.06em;background:rgba(255,255,255,.05);padding:3px 9px;border-radius:20px;}
+.tm-disc{font-size:10px;color:rgba(255,255,255,.18);line-height:1.65;margin-top:4px;}
+.tm-foot{display:flex;align-items:center;gap:16px;margin-top:4px;}
+.tm-shop{background:#fff;color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:15px 32px;border-radius:var(--radius-pill);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .15s;flex-shrink:0;}
+.tm-shop:hover{background:var(--off-white);transform:translateY(-1px);}
+.tm-cal{font-size:11px;font-weight:500;color:rgba(255,255,255,.2);letter-spacing:.08em;}
+@media(max-width:640px){
+  .tm-panel{grid-template-columns:1fr;}
+  .tm-img-side{min-height:200px;padding:36px;}
+  .tm-img-side img{width:140px;height:140px;}
+  .tm-img-ring{width:180px;height:180px;}
+  .tm-img-ring2{width:136px;height:136px;}
+  .tm-body{padding:32px 24px 36px;}
+  .tm-heading{font-size:32px;}
+}
+
 /* REVEAL */
 .reveal{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease;}
 .reveal.hidden{opacity:0;transform:translateY(28px);}
@@ -188,6 +281,8 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
 @media(max-width:960px){
   .nav-in{padding:0 24px;}
   .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .mobile-nav{display:block;}
   .sec{padding:80px 24px;}
   .split{grid-template-columns:1fr;gap:48px;}
   .simg{aspect-ratio:4/3;}
@@ -204,10 +299,17 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
   .foot-top{grid-template-columns:1fr;}
   .foot-links{align-items:flex-start;}
   .foot-in{padding:64px 24px 32px;}
-  .hero-ct{padding:0 24px 80px;}
-  .hero-h1{font-size:clamp(64px,15vw,110px);}
+  .hero-ct{padding:80px 24px;}
+  .hero-h1{font-size:clamp(52px,14vw,96px);}
   .hero-metrics{gap:28px;}
+  .simg{transform:none;box-shadow:0 16px 48px rgba(5,79,184,.14);}
   .story-in{padding:80px 24px;}
+  .foot-bot{flex-direction:column;gap:16px;align-items:flex-start;}
+  .fmla-in{padding:80px 24px;}
+}
+@media(max-width:480px){
+  .ing-grid{grid-template-columns:1fr;}
+  .proof-grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -217,7 +319,7 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
 
 <nav>
   <div class="nav-in">
-    <a class="nav-logo" href="#">Trenchies</a>
+    <a class="nav-logo" href="#"><img src="https://trenchies.co/cdn/shop/files/Screen_Shot_2025-10-26_at_11.35.06_AM.png?v=1761492912&width=140" alt="Trenchies"/></a>
     <ul class="nav-links">
       <li><a href="#" class="on">Shop</a></li>
       <li><a href="#ingredients">Ingredients</a></li>
@@ -232,12 +334,35 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         Shop Now
       </button>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </nav>
 
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav-overlay" id="mobileOverlay"></div>
+  <div class="mobile-nav-panel" role="dialog" aria-label="Navigation menu">
+    <ul class="mobile-nav-links">
+      <li><a href="#" onclick="closeMobileNav()">Shop</a></li>
+      <li><a href="#ingredients" onclick="closeMobileNav()">Ingredients</a></li>
+      <li><a href="#story" onclick="closeMobileNav()">About</a></li>
+      <li><a href="#faq" onclick="closeMobileNav()">FAQ</a></li>
+    </ul>
+    <a href="/products/candy" class="mobile-shop-btn">Shop The Drop</a>
+  </div>
+</div>
+
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-grid-wrap" aria-hidden="true">
+    <div class="hero-grid-base"></div>
+    <div class="hero-grid-reveal"></div>
+    <div class="hero-blob-o"></div>
+    <div class="hero-blob-p"></div>
+  </div>
   <div class="hero-bg">
     <img src="https://trenchies.co/cdn/shop/files/N2.png?v=1769024380&width=2000" alt="Trenchies hero"/>
   </div>
@@ -247,7 +372,7 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
       <span>Trusted by 10,000+ customers</span>
     </div>
     <h1 class="hero-h1">FUEL FOR<br/><span class="ol">THE TRENCHES</span></h1>
-    <p class="hero-sub">Energy &amp; Focus Candy. Clean energy, mental clarity, and productivity — without the crash.</p>
+    <p class="hero-sub">Energy &amp; Focus Candy. Clean energy, mental clarity, and productivity without the crash.</p>
     <div class="hero-price">From $45 for 30 pieces &nbsp;·&nbsp; 8 calories &nbsp;·&nbsp; 0 sugar</div>
     <div class="hero-ctas">
       <a href="/products/candy" class="btn-wh">Shop The Drop</a>
@@ -266,24 +391,31 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
 <!-- BLACK TICKER -->
 <div class="ticker-bk">
   <div class="ticker-tr">
-    <div class="tick-item">Optimally Dosed<div class="tick-dot"></div></div>
-    <div class="tick-item">Made In California<div class="tick-dot"></div></div>
-    <div class="tick-item">Ships Next Day<div class="tick-dot"></div></div>
-    <div class="tick-item">No Crash Formula<div class="tick-dot"></div></div>
-    <div class="tick-item">Zero Sugar<div class="tick-dot"></div></div>
-    <div class="tick-item">Nootropic Candy<div class="tick-dot"></div></div>
-    <div class="tick-item">8 Calories Per Piece<div class="tick-dot"></div></div>
-    <div class="tick-item">Optimally Dosed<div class="tick-dot"></div></div>
-    <div class="tick-item">Made In California<div class="tick-dot"></div></div>
-    <div class="tick-item">Ships Next Day<div class="tick-dot"></div></div>
-    <div class="tick-item">No Crash Formula<div class="tick-dot"></div></div>
-    <div class="tick-item">Zero Sugar<div class="tick-dot"></div></div>
-    <div class="tick-item">Nootropic Candy<div class="tick-dot"></div></div>
-    <div class="tick-item">8 Calories Per Piece<div class="tick-dot"></div></div>
+    <div class="tick-item">No junk. Just focus.<div class="tick-dot"></div></div>
+    <div class="tick-item">Made in California<div class="tick-dot"></div></div>
+    <div class="tick-item">Ships next day<div class="tick-dot"></div></div>
+    <div class="tick-item">Zero sugar. Real energy.<div class="tick-dot"></div></div>
+    <div class="tick-item">8 calories a piece<div class="tick-dot"></div></div>
+    <div class="tick-item">Lock in. Stay in.<div class="tick-dot"></div></div>
+    <div class="tick-item">Built for the long shift<div class="tick-dot"></div></div>
+    <div class="tick-item">No junk. Just focus.<div class="tick-dot"></div></div>
+    <div class="tick-item">Made in California<div class="tick-dot"></div></div>
+    <div class="tick-item">Ships next day<div class="tick-dot"></div></div>
+    <div class="tick-item">Zero sugar. Real energy.<div class="tick-dot"></div></div>
+    <div class="tick-item">8 calories a piece<div class="tick-dot"></div></div>
+    <div class="tick-item">Lock in. Stay in.<div class="tick-dot"></div></div>
+    <div class="tick-item">Built for the long shift<div class="tick-dot"></div></div>
+    <div class="tick-item">No junk. Just focus.<div class="tick-dot"></div></div>
+    <div class="tick-item">Made in California<div class="tick-dot"></div></div>
+    <div class="tick-item">Ships next day<div class="tick-dot"></div></div>
+    <div class="tick-item">Zero sugar. Real energy.<div class="tick-dot"></div></div>
+    <div class="tick-item">8 calories a piece<div class="tick-dot"></div></div>
+    <div class="tick-item">Lock in. Stay in.<div class="tick-dot"></div></div>
+    <div class="tick-item">Built for the long shift<div class="tick-dot"></div></div>
   </div>
 </div>
 
-<!-- PRODUCT SPLIT — WHITE BG -->
+<!-- PRODUCT SPLIT WHITE BG -->
 <div class="sec reveal hidden">
   <div class="split">
     <div class="simg">
@@ -298,7 +430,7 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
           <div class="b-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div>
             <div class="b-lbl">Fast Acting &amp; On The Go</div>
-            <div class="b-txt">Each piece delivers clean energy within minutes. No mixing, no prep — just pop one and lock in wherever you are.</div>
+            <div class="b-txt">Each piece delivers clean energy within minutes. No mixing, no prep just pop one and lock in wherever you are.</div>
           </div>
         </div>
         <div class="bullet">
@@ -312,19 +444,155 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
           <div class="b-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
           <div>
             <div class="b-lbl">Optimally Dosed, No Filler</div>
-            <div class="b-txt">No proprietary blends. No underdosed ingredients. Every compound at the research-backed effective dose.</div>
+            <div class="b-txt">No proprietary blends. No underdosed ingredients. Every compound at meaningful, studied doses.</div>
           </div>
         </div>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="/products/candy" class="btn-blue">Pop A Trenchie</a>
+        <a href="/products/candy" class="btn-holo">Pop A Trenchie</a>
         <a href="#ingredients" class="btn-ob">See The Formula</a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- INGREDIENTS — BLUE BG -->
+<!-- FORMULA VIZ OFF WHITE -->
+<div class="fmla-sec">
+  <div class="fmla-in reveal hidden">
+    <div class="fmla-hdr">
+      <span class="sec-lbl">The Formula</span>
+      <h2 class="sec-h2">FOUR INPUTS.<br/><em>ONE RESULT.</em></h2>
+    </div>
+    <div class="fmla-svg-wrap">
+      <svg viewBox="0 0 700 400" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="glow-caff" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-thea" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-tyro" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-b12f" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Candy clip path for circular image -->
+        <clipPath id="candy-clip"><circle cx="350" cy="200" r="56"/></clipPath>
+
+        <!-- PATHS: ingredient node → Trenchies center circle -->
+        <!-- Caffeine: top-left (90,120) → circle left ~(293,180) -->
+        <path id="p-caff" d="M 90 120 H 230 Q 293 120 293 180"
+          fill="none" stroke="#FBBF24" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+        <!-- Theanine: top-right (610,120) → circle right ~(407,180) -->
+        <path id="p-thea" d="M 610 120 H 470 Q 407 120 407 180"
+          fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+        <!-- Tyrosine: bottom-left (90,280) → circle left ~(293,220) -->
+        <path id="p-tyro" d="M 90 280 H 230 Q 293 280 293 220"
+          fill="none" stroke="#C084FC" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+        <!-- B12: bottom-right (610,280) → circle right ~(407,220) -->
+        <path id="p-b12f" d="M 610 280 H 470 Q 407 280 407 220"
+          fill="none" stroke="#4ADE80" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+
+        <!-- CENTER CIRCLE candy product image -->
+        <circle cx="350" cy="200" r="62" fill="#0c0c0c"/>
+        <circle cx="350" cy="200" r="62" fill="none" stroke="#054fb8" stroke-width="1.5" opacity="0.7"/>
+        <circle cx="350" cy="200" r="62" fill="none" stroke="#054fb8" stroke-width="10" opacity="0.05">
+          <animate attributeName="opacity" values="0.03;0.14;0.03" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <image href="https://trenchies.co/cdn/shop/files/framedf_1_800x@2x.png?v=1776366668"
+          x="285" y="135" width="130" height="130" clip-path="url(#candy-clip)" preserveAspectRatio="xMidYMid meet"/>
+
+        <!-- Connection dots at circle edges -->
+        <circle cx="293" cy="180" r="2.5" fill="#FBBF24" opacity="0.7"/>
+        <circle cx="293" cy="220" r="2.5" fill="#C084FC" opacity="0.7"/>
+        <circle cx="407" cy="180" r="2.5" fill="#38BDF8" opacity="0.7"/>
+        <circle cx="407" cy="220" r="2.5" fill="#4ADE80" opacity="0.7"/>
+
+        <!-- INGREDIENT NODES -->
+
+        <!-- Natural Caffeine top-left -->
+        <g transform="translate(90,120)">
+          <circle r="34" fill="#FBBF24" opacity="0.05">
+            <animate attributeName="opacity" values="0.04;0.12;0.04" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="22" fill="#FBBF24" opacity="0.1"/>
+          <circle r="12" fill="#FBBF24" opacity="0.22"/>
+          <circle r="6" fill="#FBBF24"/>
+          <text y="-44" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="13" font-weight="700" fill="#111827">Natural Caffeine</text>
+          <text y="-28" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="11" fill="#111827" opacity="0.5">50mg / piece</text>
+        </g>
+
+        <!-- L-Theanine top-right -->
+        <g transform="translate(610,120)">
+          <circle r="34" fill="#38BDF8" opacity="0.05">
+            <animate attributeName="opacity" values="0.04;0.12;0.04" dur="3.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="22" fill="#38BDF8" opacity="0.1"/>
+          <circle r="12" fill="#38BDF8" opacity="0.22"/>
+          <circle r="6" fill="#38BDF8"/>
+          <text y="-44" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="13" font-weight="700" fill="#111827">L-Theanine</text>
+          <text y="-28" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="11" fill="#111827" opacity="0.5">100mg / piece</text>
+        </g>
+
+        <!-- L-Tyrosine bottom-left -->
+        <g transform="translate(90,280)">
+          <circle r="34" fill="#C084FC" opacity="0.05">
+            <animate attributeName="opacity" values="0.04;0.12;0.04" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="22" fill="#C084FC" opacity="0.1"/>
+          <circle r="12" fill="#C084FC" opacity="0.22"/>
+          <circle r="6" fill="#C084FC"/>
+          <text y="34" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="13" font-weight="700" fill="#111827">L-Tyrosine</text>
+          <text y="50" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="11" fill="#111827" opacity="0.5">100mg / piece</text>
+        </g>
+
+        <!-- Vitamin B12 bottom-right -->
+        <g transform="translate(610,280)">
+          <circle r="34" fill="#4ADE80" opacity="0.05">
+            <animate attributeName="opacity" values="0.04;0.12;0.04" dur="3.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="22" fill="#4ADE80" opacity="0.1"/>
+          <circle r="12" fill="#4ADE80" opacity="0.22"/>
+          <circle r="6" fill="#4ADE80"/>
+          <text y="34" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="13" font-weight="700" fill="#111827">Vitamin B12</text>
+          <text y="50" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="11" fill="#111827" opacity="0.5">250mcg / piece</text>
+        </g>
+
+        <!-- ANIMATED GLOWING DOTS traveling along each path -->
+        <circle r="5" fill="#FBBF24" filter="url(#glow-caff)">
+          <animateMotion dur="2.2s" repeatCount="indefinite" begin="0s">
+            <mpath href="#p-caff"/>
+          </animateMotion>
+        </circle>
+        <circle r="5" fill="#38BDF8" filter="url(#glow-thea)">
+          <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.55s">
+            <mpath href="#p-thea"/>
+          </animateMotion>
+        </circle>
+        <circle r="5" fill="#C084FC" filter="url(#glow-tyro)">
+          <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.1s">
+            <mpath href="#p-tyro"/>
+          </animateMotion>
+        </circle>
+        <circle r="5" fill="#4ADE80" filter="url(#glow-b12f)">
+          <animateMotion dur="2.2s" repeatCount="indefinite" begin="1.65s">
+            <mpath href="#p-b12f"/>
+          </animateMotion>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- INGREDIENTS BLUE BG -->
 <div class="ing-sec" id="ingredients">
   <div class="ing-in reveal hidden">
     <div class="ing-hdr">
@@ -338,49 +606,56 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
         <img class="ing-img" src="https://trenchies.co/cdn/shop/files/ChatGPT_Image_Dec_31_2025_06_46_53_PM.jpg?v=1767224824&width=400" alt="Natural Caffeine"/>
         <div class="ing-name">Natural Caffeine</div>
         <div class="ing-dose">50mg per piece</div>
-        <p class="ing-desc">Perfect amount of clean, balanced energy for a quick boost without overstimulation.*</p>
+        <p class="ing-desc">A clean, balanced energy boost without overstimulation. Enough to feel it, not enough to regret it.*</p>
       </div>
       <div class="ing-card">
         <img class="ing-img" src="https://trenchies.co/cdn/shop/files/ChatGPT_Image_Dec_31_2025_06_54_07_PM.jpg?v=1767225259&width=400" alt="L-Theanine"/>
         <div class="ing-name">L-Theanine</div>
         <div class="ing-dose">100mg per piece</div>
-        <p class="ing-desc">Smooths out the caffeine. Calm focus, no jitters. Gets you into that locked-in flow state.*</p>
+        <p class="ing-desc">Smooths out the caffeine. Calm focus, fewer jitters. Helps support a steady, locked-in flow state.*</p>
       </div>
       <div class="ing-card">
         <img class="ing-img" src="https://trenchies.co/cdn/shop/files/ChatGPT_Image_Dec_31_2025_07_00_13_PM.jpg?v=1767225625&width=400" alt="L-Tyrosine"/>
         <div class="ing-name">L-Tyrosine</div>
         <div class="ing-dose">100mg per piece</div>
-        <p class="ing-desc">Helps the brain produce dopamine, supporting motivation and focus under pressure.*</p>
+        <p class="ing-desc">An amino acid used to support neurotransmitter production may help with motivation and focus under pressure.*</p>
       </div>
       <div class="ing-card">
-        <img class="ing-img" src="https://trenchies.co/cdn/shop/files/ChatGPT_Image_Dec_31_2025_07_00_13_PM.jpg?v=1767225625&width=400" alt="Vitamin B12"/>
+        <img class="ing-img" src="https://trenchies.co/cdn/shop/files/ChatGPT_Image_Dec_31_2025_06_46_53_PM.jpg?v=1767224824&width=400" alt="Vitamin B12"/>
         <div class="ing-name">Vitamin B12</div>
         <div class="ing-dose">250mcg per piece</div>
-        <p class="ing-desc">Converts food into usable energy and supports serotonin production — better mood, better output.*</p>
+        <p class="ing-desc">Supports normal energy metabolism and helps reduce tiredness and fatigue as part of a balanced routine.*</p>
       </div>
     </div>
+    <p class="ing-disclaimer"><strong>* These statements have not been evaluated by the Food and Drug Administration.</strong> This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
   </div>
 </div>
 
-<!-- BENEFITS TICKER — WHITE -->
+<!-- BENEFITS TICKER WHITE -->
 <div class="ben-ticker">
   <div class="ben-tr">
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Increased Energy <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Enhanced Focus <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> Mental Clarity <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Daily Productivity <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> No Crash <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Stay Locked In <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Increased Energy <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Enhanced Focus <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> Mental Clarity <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Daily Productivity <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> No Crash <div class="ben-sep"></div></div>
-    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Stay Locked In <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Energy without the crash <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Locked in <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> Sharp focus <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> No jitters <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Built for deep work <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Zero compromise <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Energy without the crash <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Locked in <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> Sharp focus <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> No jitters <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Built for deep work <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Zero compromise <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Energy without the crash <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> Locked in <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span> Sharp focus <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> No jitters <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Built for deep work <div class="ben-sep"></div></div>
+    <div class="ben-pill"><span class="ben-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Zero compromise <div class="ben-sep"></div></div>
   </div>
 </div>
 
-<!-- COMPARISON — OFF WHITE -->
+<!-- COMPARISON OFF WHITE -->
 <div class="cmp-sec">
   <div class="cmp-in reveal hidden">
     <div style="max-width:560px;">
@@ -408,14 +683,14 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
   </div>
 </div>
 
-<!-- STORY — WHITE -->
+<!-- STORY WHITE -->
 <div id="story">
   <div class="story-in reveal hidden">
     <div class="story-grid">
       <div class="story-txt">
         <span class="sec-lbl">The Mindset</span>
         <h2 class="sec-h2">BUILT FOR<br/>THE ONES<br/><em>STILL<br/>BUILDING</em></h2>
-        <p>The trenches are not a place. They are a mindset. Long nights. Pressure. Sacrifice. Discipline. Trenchies is built for the people who keep showing up. We don't celebrate the finish line — we celebrate the work it takes to get there.</p>
+        <p>The trenches are not a place. They are a mindset. Long nights. Pressure. Sacrifice. Discipline. Trenchies is built for the people who keep showing up. We don't celebrate the finish line we celebrate the work it takes to get there.</p>
       </div>
       <div class="story-img">
         <img src="https://trenchies.co/cdn/shop/files/Frame_2147224154.png?v=1776366765&width=800" alt="Trenchies lifestyle"/>
@@ -424,7 +699,7 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
   </div>
 </div>
 
-<!-- PROOF — WHITE -->
+<!-- PROOF WHITE -->
 <div class="proof-sec">
   <div class="proof-in reveal hidden">
     <div class="proof-grid">
@@ -434,7 +709,7 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
       </div>
       <div class="proof-card">
         <div class="proof-num">0<span>g</span></div>
-        <div class="proof-lbl">Sugar — zero compromise</div>
+        <div class="proof-lbl">Sugar zero compromise</div>
       </div>
       <div class="proof-card">
         <div class="proof-num">4<span>x</span></div>
@@ -448,7 +723,7 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
   </div>
 </div>
 
-<!-- FAQ — BLUE -->
+<!-- FAQ BLUE -->
 <div class="faq-sec" id="faq">
   <div class="faq-in">
     <div class="faq-grid">
@@ -457,37 +732,37 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
         <p class="faq-sub">Everything you need to know before you pop your first Trenchie.</p>
       </div>
       <div class="faq-list">
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">How do Trenchies work? <span class="faq-tog">+</span></div>
-          <div class="faq-a">Trenchies combine natural caffeine with L-theanine, L-tyrosine, and vitamin B12 to support smooth energy, focus, and mental clarity without overstimulation. The 2:1 L-theanine to caffeine ratio eliminates the jittery feeling entirely.</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do Trenchies work? <span class="faq-tog" aria-hidden="true">+</span></button>
+          <div class="faq-a">Trenchies combine natural caffeine with L-theanine, L-tyrosine, and vitamin B12 to support smooth energy, focus, and mental clarity. The 2:1 L-theanine to caffeine ratio helps take the edge off the jittery feeling caffeine alone can cause.*</div>
         </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">Will Trenchies help me be more productive? <span class="faq-tog">+</span></div>
-          <div class="faq-a">Trenchies are designed to support focus, motivation, and mental clarity — helping you stay locked in and get more done. The L-tyrosine + caffeine + L-theanine stack is specifically built for deep work sessions.</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Will Trenchies help me be more productive? <span class="faq-tog" aria-hidden="true">+</span></button>
+          <div class="faq-a">Trenchies are designed to support focus, motivation, and mental clarity helping you stay locked in and get more done. The L-tyrosine + caffeine + L-theanine stack is built for deep work sessions.*</div>
         </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">How many can I take per day? <span class="faq-tog">+</span></div>
-          <div class="faq-a">Up to 6 per day. 400mg of caffeine daily is generally safe for most adults. Start with 1-2 and dial in from there. Each piece is 50mg caffeine so it's easy to control your dose.</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How many can I take per day? <span class="faq-tog" aria-hidden="true">+</span></button>
+          <div class="faq-a">Up to 6 per day. 400mg of caffeine daily is generally considered safe for most healthy adults. Start with 1–2 and see how you feel. Each piece is 50mg caffeine so it's easy to control your dose.</div>
         </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">Will Trenchies make me crash? <span class="faq-tog">+</span></div>
-          <div class="faq-a">No. The L-theanine is specifically what eliminates the spike-and-crash cycle. Trenchies are formulated for clean, sustained energy — not the rollercoaster you get from energy drinks.</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Will Trenchies make me crash? <span class="faq-tog" aria-hidden="true">+</span></button>
+          <div class="faq-a">The L-theanine is specifically included to help smooth out the spike-and-crash cycle that caffeine alone can cause. Trenchies are formulated for cleaner, more sustained energy not the rollercoaster you get from most energy drinks.*</div>
         </div>
-        <div class="faq-item" onclick="toggleFaq(this)">
-          <div class="faq-q">How many calories per piece? <span class="faq-tog">+</span></div>
-          <div class="faq-a">Each candy contains 8 calories and 0 sugar — easy to fit into any diet, keto plan, or calorie target. No compromise.</div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How many calories per piece? <span class="faq-tog" aria-hidden="true">+</span></button>
+          <div class="faq-a">Each candy contains 8 calories and 0 sugar easy to fit into any diet, keto plan, or calorie target. No compromise.</div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- FOOTER — BLACK -->
+<!-- FOOTER BLACK -->
 <footer>
   <div class="foot-in">
     <div class="foot-top">
       <div>
-        <span class="foot-brand">Trenchies</span>
+        <img class="foot-brand" src="https://trenchies.co/cdn/shop/files/Screen_Shot_2025-10-26_at_11.35.06_AM.png?v=1761492912&width=140" alt="Trenchies"/>
         <p class="foot-tag">Premium energy &amp; focus candy for the ones still building.</p>
       </div>
       <div class="foot-links">
@@ -509,18 +784,153 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);}
   </div>
 </footer>
 
+<!-- TRENCHIE POP MODAL -->
+<div class="trenchie-modal" id="trenchieModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="What's in a Trenchie">
+  <div class="tm-bd" id="tmBackdrop"></div>
+  <div class="tm-panel">
+    <button class="tm-close" id="tmClose" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="tm-img-side">
+      <div class="tm-img-ring"></div>
+      <div class="tm-img-ring2"></div>
+      <div class="tm-img-glow"></div>
+      <img src="https://trenchies.co/cdn/shop/files/framedf_1_800x@2x.png?v=1776366668" alt="Trenchies candy"/>
+    </div>
+    <div class="tm-body">
+      <span class="tm-eyebrow">What's in a Trenchie</span>
+      <h2 class="tm-heading">One piece.<br/>Four things.<br/><em>No noise.</em></h2>
+      <div class="tm-divider"></div>
+      <div class="tm-ings">
+        <div class="tm-ing">
+          <div class="tm-dot" style="background:#FBBF24;box-shadow:0 0 10px #FBBF2455;"></div>
+          <span class="tm-ing-name">Natural Caffeine</span>
+          <span class="tm-ing-dose">50mg</span>
+        </div>
+        <div class="tm-ing">
+          <div class="tm-dot" style="background:#38BDF8;box-shadow:0 0 10px #38BDF855;"></div>
+          <span class="tm-ing-name">L-Theanine</span>
+          <span class="tm-ing-dose">100mg</span>
+        </div>
+        <div class="tm-ing">
+          <div class="tm-dot" style="background:#C084FC;box-shadow:0 0 10px #C084FC55;"></div>
+          <span class="tm-ing-name">L-Tyrosine</span>
+          <span class="tm-ing-dose">100mg</span>
+        </div>
+        <div class="tm-ing">
+          <div class="tm-dot" style="background:#4ADE80;box-shadow:0 0 10px #4ADE8055;"></div>
+          <span class="tm-ing-name">Vitamin B12</span>
+          <span class="tm-ing-dose">250mcg</span>
+        </div>
+      </div>
+      <p class="tm-disc">* Not evaluated by the FDA. Not intended to diagnose, treat, cure, or prevent disease.</p>
+      <div class="tm-foot">
+        <a href="/products/candy" class="tm-shop">
+          Get Yours
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <span class="tm-cal">8 cal &nbsp;·&nbsp; 0g sugar &nbsp;·&nbsp; per piece</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-function toggleFaq(el){
-  const open=el.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
-  if(!open)el.classList.add('open');
-}
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.remove('hidden');obs.unobserve(e.target);}
+// FAQ accordion proper button elements with aria-expanded
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
   });
-},{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+});
+
+// Mobile nav drawer
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+function openMobileNav() {
+  mobileNav.classList.add('open');
+  mobileNav.setAttribute('aria-hidden', 'false');
+  hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileNav() {
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.contains('open') ? closeMobileNav() : openMobileNav();
+});
+mobileOverlay.addEventListener('click', closeMobileNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileNav(); });
+
+// Hero grid mouse reveal
+const heroEl = document.querySelector('.hero');
+if (heroEl) {
+  heroEl.addEventListener('mousemove', e => {
+    const r = heroEl.getBoundingClientRect();
+    heroEl.style.setProperty('--gmx', (e.clientX - r.left) + 'px');
+    heroEl.style.setProperty('--gmy', (e.clientY - r.top) + 'px');
+  });
+  heroEl.addEventListener('mouseleave', () => {
+    heroEl.style.setProperty('--gmx', '-999px');
+    heroEl.style.setProperty('--gmy', '-999px');
+  });
+}
+
+// Holographic button 3D tilt + modal open
+const trenchieModal = document.getElementById('trenchieModal');
+const tmClose = document.getElementById('tmClose');
+const tmBackdrop = document.getElementById('tmBackdrop');
+
+function openTrenchieModal() {
+  trenchieModal.classList.add('open');
+  trenchieModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => tmClose.focus(), 50);
+}
+function closeTrenchieModal() {
+  trenchieModal.classList.remove('open');
+  trenchieModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+tmClose.addEventListener('click', closeTrenchieModal);
+tmBackdrop.addEventListener('click', closeTrenchieModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrenchieModal(); });
+
+document.querySelectorAll('.btn-holo').forEach(btn => {
+  btn.addEventListener('click', e => { e.preventDefault(); openTrenchieModal(); });
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+    const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+    btn.style.transform = `perspective(400px) rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg) scale(1.04)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('hidden'); obs.unobserve(e.target); }
+  });
+}, { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
